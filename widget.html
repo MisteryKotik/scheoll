@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Виджет</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, Roboto, sans-serif;
+    background: transparent;
+    color: #eaeaea;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 8px;
+  }
+  .card {
+    background: rgba(22,33,62,0.95);
+    border: 1px solid #0f3460;
+    border-radius: 16px;
+    padding: 12px 14px;
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+  }
+  .status { font-size: 13px; color: #9aa5b1; }
+  .subject {
+    font-size: 20px;
+    font-weight: 700;
+    color: #4ecca3;
+    margin: 4px 0;
+    line-height: 1.2;
+  }
+  .countdown {
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffd369;
+    font-variant-numeric: tabular-nums;
+  }
+  .label { font-size: 11px; color: #9aa5b1; margin-top: 2px; }
+  .offline { color: #e94560; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="status" id="status">Загрузка...</div>
+  <div class="subject" id="subject">—</div>
+  <div class="countdown" id="countdown">--:--</div>
+  <div class="label" id="label"></div>
+</div>
+
+<script>
+const lessons = [
+  { start: "08:00", end: "08:40" },
+  { start: "08:50", end: "09:30" },
+  { start: "09:40", end: "10:20" },
+  { start: "10:40", end: "11:20" },
+  { start: "11:30", end: "12:10" },
+  { start: "12:30", end: "13:10" },
+  { start: "13:20", end: "14:00" }
+];
+const schedule = {
+  0: ["английский","английский","болгарский","испанский","английский","матеша","классный час"],
+  1: ["английский","английский","история","физра","философия","информатика","НИХУЯ"],
+  2: ["матеша","испанский","биология","физра","литра","география","английский"],
+  3: ["испанский","история","физика","литра","химия","английский","болгарский"],
+  4: ["литра","физра","матеша","музыка","английский","испанский","английский"]
+};
+function toMin(t){const[h,m]=t.split(":").map(Number);return h*60+m;}
+function tick(){
+  const now=new Date();
+  const nowSec=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+  const day=now.getDay();
+  const st=document.getElementById("status");
+  const sb=document.getElementById("subject");
+  const cd=document.getElementById("countdown");
+  const lb=document.getElementById("label");
+  if(day<1||day>5){st.textContent="Выходной 🎉";sb.textContent="Отдыхай";cd.textContent="";lb.textContent="";return;}
+  const d=day-1;
+  for(let i=0;i<lessons.length;i++){
+    const s=toMin(lessons[i].start)*60,e=toMin(lessons[i].end)*60;
+    if(nowSec>=s&&nowSec<e){
+      const diff=e-nowSec,m=Math.floor(diff/60),sec=diff%60;
+      st.textContent="Сейчас идёт";
+      sb.textContent=schedule[d][i];
+      cd.textContent=m+":"+String(sec).padStart(2,"0");
+      lb.textContent="до конца урока";
+      return;
+    }
+  }
+  for(let i=0;i<lessons.length;i++){
+    const s=toMin(lessons[i].start)*60;
+    if(nowSec<s){
+      const diff=s-nowSec,m=Math.floor(diff/60),sec=diff%60;
+      st.textContent="До урока";
+      sb.textContent=schedule[d][i];
+      cd.textContent=m+":"+String(sec).padStart(2,"0");
+      lb.textContent="до звонка";
+      return;
+    }
+  }
+  st.textContent="Уроки закончились 🎉";
+  sb.textContent="Свобода";
+  cd.textContent="";lb.textContent="";
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
