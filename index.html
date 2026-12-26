@@ -2,296 +2,364 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#1a1a2e">
-<title>Расписание</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#a8d018">
+<title>scheoll</title>
 <link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #1a1a2e;
-    --card: #16213e;
-    --border: #0f3460;
-    --text: #eaeaea;
-    --accent: #4ecca3;
-    --warn: #ffd369;
-    --danger: #e94560;
-    --muted: #9aa5b1;
-    --today: #1f4068;
+    --bg: #111310;
+    --panel: #1b1f18;
+    --border: #34421b;
+    --lime: #b8e617;
+    --plaid-pink: #d94b7a;
+    --plaid-red: #c92a2a;
+    --plaid-blue: #24406e;
+    --text: #f2f5ea;
+    --muted: #9aa88b;
   }
-  body.light {
-    --bg: #f5f5f7;
-    --card: #ffffff;
-    --border: #d0d0d8;
-    --text: #1a1a2e;
-    --accent: #16a085;
-    --warn: #e67e22;
-    --danger: #c0392b;
-    --muted: #6b7280;
-    --today: #dbeafe;
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
     background: var(--bg);
     color: var(--text);
-    padding: 12px;
-    padding-bottom: 80px;
-    min-height: 100vh;
-    transition: background .3s, color .3s;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
-  h1 { font-size: 20px; margin-bottom: 12px; text-align: center; }
 
-  .top-bar {
+  body {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
+    flex-direction: column;
+    padding: 8px 8px 10px;
+    gap: 6px;
+    /* фон с кислотно-зелёной плашкой */
+    background:
+      radial-gradient(circle at 90% 0%, rgba(184,230,23,0.16), transparent 45%),
+      radial-gradient(circle at 0% 100%, rgba(217,75,122,0.12), transparent 45%),
+      var(--bg);
   }
-  .top-bar h1 { margin: 0; }
+
+  /* Верхняя шапка */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 4px;
+  }
+  .brand {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    text-transform: lowercase;
+    color: var(--lime);
+    text-shadow: 0 0 12px rgba(184,230,23,0.35);
+  }
+  .btns {
+    display: flex;
+    gap: 6px;
+  }
   .icon-btn {
-    background: var(--card);
-    border: 1px solid var(--border);
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 2px solid var(--lime);
+    background: var(--panel);
     color: var(--text);
-    border-radius: 10px;
-    padding: 8px 12px;
-    font-size: 18px;
+    font-size: 15px;
+    display: grid;
+    place-items: center;
     cursor: pointer;
   }
 
+  /* Блок часов */
   .clock-box {
-    background: var(--card);
-    border-radius: 16px;
-    padding: 16px;
-    text-align: center;
-    margin-bottom: 14px;
-    border: 1px solid var(--border);
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px 8px;
+    position: relative;
+    overflow: hidden;
   }
-  .now { font-size: 34px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .status { margin-top: 8px; font-size: 16px; }
-  .countdown { font-size: 22px; font-weight: 700; color: var(--warn); margin-top: 6px; }
-  .lesson-name { color: var(--accent); }
-
+  /* клетчатая полоска как на кроссовках */
+  .clock-box::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background:
+      repeating-linear-gradient(90deg,
+        var(--plaid-pink) 0 10px,
+        var(--plaid-red) 10px 20px,
+        var(--lime) 20px 30px,
+        var(--plaid-blue) 30px 40px);
+  }
+  .clock-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 2px;
+  }
+  .now {
+    font-size: 44px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--lime);
+    font-variant-numeric: tabular-nums;
+  }
+  .status-line {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 4px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lesson-name {
+    color: var(--lime);
+    text-transform: lowercase;
+  }
+  .countdown {
+    font-size: 14px;
+    font-weight: 900;
+    color: #ffd369;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
   .progress {
     height: 6px;
-    background: var(--border);
+    background: #10150c;
     border-radius: 3px;
-    margin-top: 10px;
+    margin-top: 6px;
     overflow: hidden;
+    border: 1px solid var(--border);
   }
   .progress-bar {
     height: 100%;
-    background: var(--accent);
     width: 0%;
-    transition: width .5s linear;
+    background: linear-gradient(90deg, var(--lime), var(--plaid-pink));
+    transition: width .4s linear;
   }
 
+  /* Таблица — вся влезает в экран */
+  .table-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
   table {
     width: 100%;
+    height: 100%;
     border-collapse: collapse;
-    background: var(--card);
+    table-layout: fixed;
+    background: var(--panel);
+    border: 2px solid var(--border);
     border-radius: 12px;
     overflow: hidden;
-    font-size: 13px;
+    font-size: 11px;
   }
   th, td {
-    padding: 8px 6px;
-    border: 1px solid var(--border);
+    border: 1px solid #273217;
     text-align: center;
+    vertical-align: middle;
+    padding: 2px 2px;
+    word-break: break-word;
+    line-height: 1.15;
   }
-  th { background: var(--border); font-weight: 600; }
-  .time { font-size: 11px; color: var(--muted); white-space: nowrap; }
-  .today { background: var(--today); }
-  .current {
-    background: var(--accent) !important;
-    color: #1a1a2e;
+  th {
+    background: #222b17;
+    color: var(--lime);
+    font-weight: 900;
+    text-transform: lowercase;
+    font-size: 10px;
+    letter-spacing: -0.02em;
+    height: 22px;
+  }
+  td.time {
+    width: 44px;
+    font-size: 9px;
+    color: var(--muted);
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
-  .red-text { color: var(--danger); font-weight: 700; }
-  @media (max-width: 600px) {
-    table { font-size: 11px; }
-    th, td { padding: 5px 3px; }
+  td.today {
+    background: rgba(184,230,23,0.09);
+  }
+  td.current {
+    background: var(--lime) !important;
+    color: #111310 !important;
+    font-weight: 900;
+  }
+  .red-text {
+    color: #ff4d6d;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: -0.03em;
   }
 
-  /* Модальное окно */
+  /* Модалки */
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.7);
+    background: rgba(0,0,0,.8);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 12px;
     z-index: 100;
   }
   .modal-overlay.open { display: flex; }
   .modal {
-    background: var(--card);
-    border-radius: 16px;
-    padding: 16px;
-    max-width: 500px;
+    background: var(--panel);
+    border: 2px solid var(--lime);
+    border-radius: 14px;
+    padding: 12px;
+    max-width: 480px;
     width: 100%;
-    max-height: 85vh;
+    max-height: 90vh;
     overflow-y: auto;
-    border: 1px solid var(--border);
   }
-  .modal h2 { font-size: 18px; margin-bottom: 12px; }
+  .modal h2 { font-size: 15px; margin-bottom: 8px; color: var(--lime); text-transform: lowercase; }
   .editor-grid {
     display: grid;
     grid-template-columns: auto 1fr 1fr;
-    gap: 6px;
+    gap: 4px;
     align-items: center;
-    font-size: 12px;
-    margin-bottom: 12px;
+    font-size: 11px;
+    margin-bottom: 8px;
   }
-  .editor-grid label { color: var(--muted); }
-  .editor-grid input, .editor-grid select {
+  .editor-grid input, .lesson-row input {
+    padding: 5px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #10140c;
+    color: var(--text);
+    font-size: 11px;
     width: 100%;
-    padding: 6px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    font-size: 12px;
   }
-  .editor-section { margin-bottom: 16px; }
-  .editor-section h3 { font-size: 14px; margin-bottom: 8px; color: var(--accent); }
-  .lesson-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr 90px;
-    gap: 6px;
-    margin-bottom: 6px;
-  }
-  .lesson-row input {
-    padding: 6px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    font-size: 12px;
-  }
+  .lesson-row { margin-bottom: 4px; }
   .btn {
-    padding: 10px 16px;
-    border-radius: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
     border: none;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: lowercase;
     cursor: pointer;
-    margin-right: 6px;
+    margin-right: 4px;
   }
-  .btn-primary { background: var(--accent); color: #1a1a2e; }
-  .btn-secondary { background: var(--border); color: var(--text); }
-  .btn-danger { background: var(--danger); color: white; }
+  .btn-primary { background: var(--lime); color: #111310; }
+  .btn-secondary { background: #2b3520; color: var(--text); }
+  .btn-danger { background: var(--plaid-pink); color: white; }
 
-  /* Настройки */
   .setting-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 0;
+    padding: 8px 0;
     border-bottom: 1px solid var(--border);
-    font-size: 14px;
+    font-size: 12px;
   }
-  .setting-row:last-child { border-bottom: none; }
   .switch {
     position: relative;
-    width: 46px;
-    height: 26px;
-    background: var(--border);
-    border-radius: 13px;
+    width: 42px; height: 24px;
+    background: #2b3520;
+    border-radius: 12px;
     cursor: pointer;
-    transition: background .2s;
+    border: 1px solid var(--border);
   }
-  .switch.on { background: var(--accent); }
+  .switch.on { background: var(--lime); }
   .switch::after {
     content: "";
     position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 20px;
-    height: 20px;
-    background: white;
+    top: 2px; left: 2px;
+    width: 18px; height: 18px;
+    background: #fff;
     border-radius: 50%;
     transition: transform .2s;
   }
-  .switch.on::after { transform: translateX(20px); }
+  .switch.on::after { transform: translateX(18px); }
 </style>
 </head>
 <body>
 
-<div class="top-bar">
-  <h1>📅 Расписание</h1>
-  <div>
-    <button class="icon-btn" id="btnEdit" title="Редактировать">✏️</button>
-    <button class="icon-btn" id="btnSettings" title="Настройки">⚙️</button>
+<div class="top">
+  <div class="brand">scheoll / brat</div>
+  <div class="btns">
+    <button class="icon-btn" id="btnEdit">✏️</button>
+    <button class="icon-btn" id="btnSettings">⚙️</button>
   </div>
 </div>
 
 <div class="clock-box">
-  <div class="now" id="clock">--:--:--</div>
-  <div class="status" id="status">Загрузка...</div>
+  <div class="clock-row">
+    <div class="now" id="clock">--:--</div>
+  </div>
+  <div class="status-line" id="status">загрузка...</div>
   <div class="countdown" id="countdown"></div>
   <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
 </div>
 
-<table>
-  <thead>
-    <tr>
-      <th>Время</th>
-      <th>Пн</th>
-      <th>Вт</th>
-      <th>Ср</th>
-      <th>Чт</th>
-      <th>Пт</th>
-    </tr>
-  </thead>
-  <tbody id="tbody"></tbody>
-</table>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>время</th>
+        <th>пн</th>
+        <th>вт</th>
+        <th>ср</th>
+        <th>чт</th>
+        <th>пт</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
 
-<!-- Модалка редактирования -->
+<!-- Редактор -->
 <div class="modal-overlay" id="editModal">
   <div class="modal">
-    <h2>✏️ Редактирование расписания</h2>
-    <div class="editor-section">
-      <h3>Время уроков</h3>
-      <div id="timeEditor" class="editor-grid"></div>
-      <button class="btn btn-secondary" id="addLessonBtn">+ Добавить урок</button>
-    </div>
-    <div class="editor-section">
-      <h3>Предметы</h3>
-      <div id="subjectEditor"></div>
-    </div>
-    <div>
-      <button class="btn btn-primary" id="saveBtn">Сохранить</button>
-      <button class="btn btn-secondary" id="closeEditBtn">Отмена</button>
-      <button class="btn btn-danger" id="resetBtn">Сброс</button>
+    <h2>✏️ редактировать</h2>
+    <div class="editor-grid" id="timeEditor"></div>
+    <button class="btn btn-secondary" id="addLessonBtn">+ урок</button>
+    <div id="subjectEditor" style="margin-top:8px;"></div>
+    <div style="margin-top:10px;">
+      <button class="btn btn-primary" id="saveBtn">сохранить</button>
+      <button class="btn btn-secondary" id="closeEditBtn">отмена</button>
+      <button class="btn btn-danger" id="resetBtn">сброс</button>
     </div>
   </div>
 </div>
 
-<!-- Модалка настроек -->
+<!-- Настройки -->
 <div class="modal-overlay" id="settingsModal">
   <div class="modal">
-    <h2>⚙️ Настройки</h2>
+    <h2>⚙️ настройки</h2>
     <div class="setting-row">
-      <span>Светлая тема</span>
-      <div class="switch" id="themeSwitch"></div>
-    </div>
-    <div class="setting-row">
-      <span>Уведомления за 5 мин до звонка</span>
+      <span>уведомления</span>
       <div class="switch" id="notifySwitch"></div>
     </div>
     <div class="setting-row">
-      <span>Звук</span>
+      <span>звук</span>
       <div class="switch" id="soundSwitch"></div>
     </div>
-    <div style="margin-top:16px;">
-      <button class="btn btn-secondary" id="closeSettingsBtn">Закрыть</button>
+    <div style="margin-top:10px;">
+      <button class="btn btn-secondary" id="closeSettingsBtn">закрыть</button>
     </div>
   </div>
 </div>
 
 <script>
-// === ДАННЫЕ ПО УМОЛЧАНИЮ ===
 const DEFAULT_LESSONS = [
   { start: "08:00", end: "08:40" },
   { start: "08:50", end: "09:30" },
@@ -301,24 +369,18 @@ const DEFAULT_LESSONS = [
   { start: "12:30", end: "13:10" },
   { start: "13:20", end: "14:00" }
 ];
-
 const DEFAULT_SCHEDULE = {
-  0: ["английский", "английский", "болгарский", "испанский", "английский", "матеша", "классный час"],
-  1: ["английский", "английский", "история", "физра", "философия", "информатика", "НИХУЯ"],
-  2: ["матеша", "испанский", "биология", "физра", "литра", "география", "английский"],
-  3: ["испанский", "история", "физика", "литра", "химия", "английский", "болгарский"],
-  4: ["литра", "физра", "матеша", "музыка", "английский", "испанский", "английский"]
+  0: ["английский","английский","болгарский","испанский","английский","матеша","классный час"],
+  1: ["английский","английский","история","физра","философия","информатика","НИХУЯ"],
+  2: ["матеша","испанский","биология","физра","литра","география","английский"],
+  3: ["испанский","история","физика","литра","химия","английский","болгарский"],
+  4: ["литра","физра","матеша","музыка","английский","испанский","английский"]
 };
 
-// === СОСТОЯНИЕ ===
 let lessons = JSON.parse(localStorage.getItem("lessons")) || JSON.parse(JSON.stringify(DEFAULT_LESSONS));
 let schedule = JSON.parse(localStorage.getItem("schedule")) || JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
-let settings = JSON.parse(localStorage.getItem("settings")) || {
-  lightTheme: false,
-  notifications: false,
-  sound: false
-};
-let notifiedLessons = new Set(); // чтобы не спамить уведомления
+let settings = JSON.parse(localStorage.getItem("settings")) || { notifications: false, sound: false };
+let notified = new Set();
 let audioCtx = null;
 
 function saveState() {
@@ -332,25 +394,24 @@ function toMin(t) {
   return h * 60 + m;
 }
 
-// === РЕНДЕР ТАБЛИЦЫ ===
 function renderTable() {
   const tbody = document.getElementById("tbody");
   tbody.innerHTML = "";
-  const today = new Date().getDay();
-  const todayIdx = (today >= 1 && today <= 5) ? today - 1 : -1;
+  const day = new Date().getDay();
+  const todayIdx = (day >= 1 && day <= 5) ? day - 1 : -1;
 
   lessons.forEach((lesson, i) => {
     const tr = document.createElement("tr");
-    const timeCell = document.createElement("td");
-    timeCell.className = "time";
-    timeCell.innerHTML = `${lesson.start}<br>${lesson.end}`;
-    tr.appendChild(timeCell);
+    const tdTime = document.createElement("td");
+    tdTime.className = "time";
+    tdTime.innerHTML = `${lesson.start}<br>${lesson.end}`;
+    tr.appendChild(tdTime);
 
     for (let d = 0; d < 5; d++) {
       const td = document.createElement("td");
       const name = schedule[d][i] || "";
       if (name.toUpperCase() === "НИХУЯ") {
-        td.innerHTML = `<span class="red-text" style="font-size:16px;">НИХУЯ</span>`;
+        td.innerHTML = `<span class="red-text">НИХУЯ</span>`;
       } else {
         td.textContent = name;
       }
@@ -363,32 +424,31 @@ function renderTable() {
   });
 }
 
-// === ЧАСЫ И ОБРАТНЫЙ ОТСЧЁТ ===
 function updateClock() {
   const now = new Date();
   const hh = String(now.getHours()).padStart(2, "0");
   const mm = String(now.getMinutes()).padStart(2, "0");
-  const ss = String(now.getSeconds()).padStart(2, "0");
-  document.getElementById("clock").textContent = `${hh}:${mm}:${ss}`;
+
+  // 24-часовой формат, без секунд
+  document.getElementById("clock").textContent = `${hh}:${mm}`;
 
   const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
   const day = now.getDay();
   const statusEl = document.getElementById("status");
   const cdEl = document.getElementById("countdown");
-  const progBar = document.getElementById("progressBar");
+  const prog = document.getElementById("progressBar");
 
   document.querySelectorAll(".current").forEach(el => el.classList.remove("current"));
-  progBar.style.width = "0%";
+  prog.style.width = "0%";
 
   if (day < 1 || day > 5) {
-    statusEl.textContent = "Выходной 🎉";
+    statusEl.textContent = "выходной 🎉";
     cdEl.textContent = "";
     return;
   }
 
-  const dayIdx = day - 1;
+  const d = day - 1;
 
-  // Текущий урок
   for (let i = 0; i < lessons.length; i++) {
     const s = toMin(lessons[i].start) * 60;
     const e = toMin(lessons[i].end) * 60;
@@ -396,33 +456,28 @@ function updateClock() {
       const diff = e - nowSec;
       const m = Math.floor(diff / 60);
       const sec = diff % 60;
-      const progress = ((nowSec - s) / (e - s)) * 100;
+      statusEl.innerHTML = `сейчас: <span class="lesson-name">${schedule[d][i] || "—"}</span>`;
+      cdEl.textContent = `${m}:${String(sec).padStart(2,"0")} до звонка`;
+      prog.style.width = (((nowSec - s) / (e - s)) * 100) + "%";
 
-      statusEl.innerHTML = `Сейчас урок: <span class="lesson-name">${schedule[dayIdx][i] || "—"}</span>`;
-      cdEl.textContent = `До конца урока: ${m}:${String(sec).padStart(2,"0")}`;
-      progBar.style.width = progress + "%";
-
-      const cell = document.querySelector(`td[data-day="${dayIdx}"][data-lesson="${i}"]`);
+      const cell = document.querySelector(`td[data-day="${d}"][data-lesson="${i}"]`);
       if (cell) cell.classList.add("current");
 
-      // Уведомление за 5 минут до конца урока
       if (settings.notifications && diff <= 300 && diff > 0) {
-        const key = `${dayIdx}-${i}-end`;
-        if (!notifiedLessons.has(key)) {
-          notifiedLessons.add(key);
-          showNotification("Скоро звонок!", `До конца урока "${schedule[dayIdx][i]}" осталось 5 минут`);
-          if (settings.sound) playSound();
+        const key = `${d}-${i}-end`;
+        if (!notified.has(key)) {
+          notified.add(key);
+          notify("скоро звонок", `осталось 5 минут: ${schedule[d][i]}`);
+          if (settings.sound) beep();
         }
       }
       return;
     }
   }
 
-  // Ближайший урок / перемена
   for (let i = 0; i < lessons.length; i++) {
     const s = toMin(lessons[i].start) * 60;
     const e = toMin(lessons[i].end) * 60;
-
     if (nowSec < s) {
       const diff = s - nowSec;
       const m = Math.floor(diff / 60);
@@ -430,36 +485,33 @@ function updateClock() {
       const prevEnd = i > 0 ? toMin(lessons[i-1].end) * 60 : null;
 
       if (prevEnd && nowSec >= prevEnd) {
-        statusEl.textContent = "Перемена ☕";
-        cdEl.textContent = `До урока "${schedule[dayIdx][i] || "—"}" (${lessons[i].start}): ${m}:${String(sec).padStart(2,"0")}`;
-        const progress = ((nowSec - prevEnd) / (s - prevEnd)) * 100;
-        progBar.style.width = progress + "%";
-
+        statusEl.textContent = "перемена ☕";
+        cdEl.textContent = `${m}:${String(sec).padStart(2,"0")} до ${schedule[d][i]}`;
+        prog.style.width = (((nowSec - prevEnd) / (s - prevEnd)) * 100) + "%";
         if (settings.notifications && diff <= 300 && diff > 0) {
-          const key = `${dayIdx}-${i}-start`;
-          if (!notifiedLessons.has(key)) {
-            notifiedLessons.add(key);
-            showNotification("Скоро урок!", `Через 5 минут начнётся "${schedule[dayIdx][i]}"`);
-            if (settings.sound) playSound();
+          const key = `${d}-${i}-start`;
+          if (!notified.has(key)) {
+            notified.add(key);
+            notify("скоро урок", `через 5 минут: ${schedule[d][i]}`);
+            if (settings.sound) beep();
           }
         }
       } else if (i === 0) {
-        statusEl.textContent = "До начала уроков";
-        cdEl.textContent = `До первого урока (${lessons[i].start}): ${m}:${String(sec).padStart(2,"0")}`;
+        statusEl.textContent = "до начала уроков";
+        cdEl.textContent = `${m}:${String(sec).padStart(2,"0")} до ${lessons[i].start}`;
       }
       return;
     }
   }
 
-  statusEl.textContent = "Уроки закончились 🎉";
-  cdEl.textContent = "Отдыхай!";
+  statusEl.textContent = "уроки закончились 🎉";
+  cdEl.textContent = "отдыхай";
 }
 
-// === УВЕДОМЛЕНИЯ ===
-function showNotification(title, body) {
+function notify(title, body) {
   if (!("Notification" in window)) return;
   if (Notification.permission === "granted") {
-    new Notification(title, { body, icon: "icon-192.png" });
+    new Notification(title, { body });
   } else if (Notification.permission !== "denied") {
     Notification.requestPermission().then(p => {
       if (p === "granted") new Notification(title, { body });
@@ -467,52 +519,41 @@ function showNotification(title, body) {
   }
 }
 
-function playSound() {
+function beep() {
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.frequency.value = 880;
-    osc.type = "sine";
-    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
-    osc.start();
-    osc.stop(audioCtx.currentTime + 0.5);
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.frequency.value = 880;
+    g.gain.setValueAtTime(0.25, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+    o.start(); o.stop(audioCtx.currentTime + 0.4);
   } catch(e) {}
 }
 
-// === РЕДАКТОР ===
 function openEditor() {
-  const timeEditor = document.getElementById("timeEditor");
-  timeEditor.innerHTML = "";
+  const te = document.getElementById("timeEditor");
+  te.innerHTML = "";
   lessons.forEach((l, i) => {
-    const label = document.createElement("label");
-    label.textContent = `Урок ${i + 1}`;
-    const start = document.createElement("input");
-    start.type = "time";
-    start.value = l.start;
-    start.dataset.i = i;
-    start.dataset.field = "start";
-    const end = document.createElement("input");
-    end.type = "time";
-    end.value = l.end;
-    end.dataset.i = i;
-    end.dataset.field = "end";
-    timeEditor.appendChild(label);
-    timeEditor.appendChild(start);
-    timeEditor.appendChild(end);
+    const lab = document.createElement("label");
+    lab.textContent = `${i+1}`;
+    const st = document.createElement("input");
+    st.type = "time"; st.value = l.start;
+    st.dataset.i = i; st.dataset.field = "start";
+    const en = document.createElement("input");
+    en.type = "time"; en.value = l.end;
+    en.dataset.i = i; en.dataset.field = "end";
+    te.append(lab, st, en);
   });
 
-  const subjEditor = document.getElementById("subjectEditor");
-  subjEditor.innerHTML = "";
-  const days = ["Пн", "Вт", "Ср", "Чт", "Пт"];
-  days.forEach((d, dIdx) => {
+  const se = document.getElementById("subjectEditor");
+  se.innerHTML = "";
+  ["пн","вт","ср","чт","пт"].forEach((dname, dIdx) => {
     const h = document.createElement("div");
-    h.style.cssText = "font-size:12px;color:var(--muted);margin-top:8px;margin-bottom:4px;";
-    h.textContent = d;
-    subjEditor.appendChild(h);
+    h.style.cssText = "font-size:10px;color:var(--lime);margin:6px 0 3px;font-weight:900;";
+    h.textContent = dname;
+    se.appendChild(h);
     lessons.forEach((_, i) => {
       const row = document.createElement("div");
       row.className = "lesson-row";
@@ -520,10 +561,9 @@ function openEditor() {
       inp.value = schedule[dIdx][i] || "";
       inp.dataset.day = dIdx;
       inp.dataset.lesson = i;
-      inp.placeholder = `Урок ${i + 1}`;
-      inp.style.gridColumn = "1 / -1";
+      inp.placeholder = `урок ${i+1}`;
       row.appendChild(inp);
-      subjEditor.appendChild(row);
+      se.appendChild(row);
     });
   });
 
@@ -543,20 +583,12 @@ function saveEditor() {
   document.getElementById("editModal").classList.remove("open");
 }
 
-// === НАСТРОЙКИ ===
 function openSettings() {
-  document.getElementById("themeSwitch").classList.toggle("on", settings.lightTheme);
   document.getElementById("notifySwitch").classList.toggle("on", settings.notifications);
   document.getElementById("soundSwitch").classList.toggle("on", settings.sound);
   document.getElementById("settingsModal").classList.add("open");
 }
 
-function applyTheme() {
-  document.body.classList.toggle("light", settings.lightTheme);
-  document.querySelector('meta[name="theme-color"]').content = settings.lightTheme ? "#f5f5f7" : "#1a1a2e";
-}
-
-// === ОБРАБОТЧИКИ ===
 document.getElementById("btnEdit").onclick = openEditor;
 document.getElementById("btnSettings").onclick = openSettings;
 document.getElementById("saveBtn").onclick = saveEditor;
@@ -564,7 +596,7 @@ document.getElementById("closeEditBtn").onclick = () => document.getElementById(
 document.getElementById("closeSettingsBtn").onclick = () => document.getElementById("settingsModal").classList.remove("open");
 
 document.getElementById("resetBtn").onclick = () => {
-  if (confirm("Сбросить расписание к стандартному?")) {
+  if (confirm("сбросить расписание?")) {
     lessons = JSON.parse(JSON.stringify(DEFAULT_LESSONS));
     schedule = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
     saveState();
@@ -581,14 +613,7 @@ document.getElementById("addLessonBtn").onclick = () => {
   openEditor();
 };
 
-document.getElementById("themeSwitch").onclick = (e) => {
-  settings.lightTheme = !settings.lightTheme;
-  e.target.classList.toggle("on", settings.lightTheme);
-  applyTheme();
-  saveState();
-};
-
-document.getElementById("notifySwitch").onclick = (e) => {
+document.getElementById("notifySwitch").onclick = e => {
   settings.notifications = !settings.notifications;
   e.target.classList.toggle("on", settings.notifications);
   if (settings.notifications && "Notification" in window && Notification.permission !== "granted") {
@@ -597,26 +622,21 @@ document.getElementById("notifySwitch").onclick = (e) => {
   saveState();
 };
 
-document.getElementById("soundSwitch").onclick = (e) => {
+document.getElementById("soundSwitch").onclick = e => {
   settings.sound = !settings.sound;
   e.target.classList.toggle("on", settings.sound);
-  if (settings.sound) playSound();
+  if (settings.sound) beep();
   saveState();
 };
 
-// === ИНИЦИАЛИЗАЦИЯ ===
-applyTheme();
 renderTable();
 updateClock();
 setInterval(updateClock, 1000);
-
-// Сброс уведомлений в полночь
 setInterval(() => {
-  const now = new Date();
-  if (now.getHours() === 0 && now.getMinutes() === 0) notifiedLessons.clear();
+  const n = new Date();
+  if (n.getHours() === 0 && n.getMinutes() === 0) notified.clear();
 }, 60000);
 
-// Регистрация Service Worker для PWA
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
