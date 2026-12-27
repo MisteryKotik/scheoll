@@ -6,8 +6,16 @@
 <meta name="theme-color" content="#a8d018">
 <title>scheoll</title>
 <link rel="manifest" href="manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
+  @font-face {
+    font-family: 'ArialNarrow';
+    src: url('https://dl.fontget.com/a/r/arial-narrow-regular/arialnarrow.ttf') format('truetype'),
+         url('arialnarrow.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
   :root {
     --bg: #111310;
     --panel: #1b1f18;
@@ -33,7 +41,7 @@
     overflow: hidden;
     background: var(--bg);
     color: var(--text);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'ArialNarrow', Arial, sans-serif;
   }
 
   body {
@@ -41,14 +49,12 @@
     flex-direction: column;
     padding: 8px 8px 10px;
     gap: 6px;
-    /* фон с кислотно-зелёной плашкой */
     background:
       radial-gradient(circle at 90% 0%, rgba(184,230,23,0.16), transparent 45%),
       radial-gradient(circle at 0% 100%, rgba(217,75,122,0.12), transparent 45%),
       var(--bg);
   }
 
-  /* Верхняя шапка */
   .top {
     display: flex;
     align-items: center;
@@ -56,7 +62,7 @@
     padding: 2px 4px;
   }
   .brand {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 900;
     letter-spacing: -0.04em;
     text-transform: lowercase;
@@ -80,7 +86,6 @@
     cursor: pointer;
   }
 
-  /* Блок часов */
   .clock-box {
     background: var(--panel);
     border: 2px solid var(--border);
@@ -89,7 +94,6 @@
     position: relative;
     overflow: hidden;
   }
-  /* клетчатая полоска как на кроссовках */
   .clock-box::before {
     content: "";
     position: absolute;
@@ -109,7 +113,7 @@
     margin-top: 2px;
   }
   .now {
-    font-size: 44px;
+    font-size: 46px;
     font-weight: 900;
     letter-spacing: -0.04em;
     line-height: 1;
@@ -117,7 +121,7 @@
     font-variant-numeric: tabular-nums;
   }
   .status-line {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     margin-top: 4px;
     color: var(--text);
@@ -130,7 +134,7 @@
     text-transform: lowercase;
   }
   .countdown {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 900;
     color: #ffd369;
     margin-top: 2px;
@@ -151,7 +155,6 @@
     transition: width .4s linear;
   }
 
-  /* Таблица — вся влезает в экран */
   .table-wrap {
     flex: 1;
     min-height: 0;
@@ -166,7 +169,7 @@
     border: 2px solid var(--border);
     border-radius: 12px;
     overflow: hidden;
-    font-size: 11px;
+    font-size: 12px;
   }
   th, td {
     border: 1px solid #273217;
@@ -181,13 +184,13 @@
     color: var(--lime);
     font-weight: 900;
     text-transform: lowercase;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: -0.02em;
     height: 22px;
   }
   td.time {
-    width: 44px;
-    font-size: 9px;
+    width: 46px;
+    font-size: 10px;
     color: var(--muted);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -203,11 +206,10 @@
   .red-text {
     color: #ff4d6d;
     font-weight: 900;
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: -0.03em;
   }
 
-  /* Модалки */
   .modal-overlay {
     position: fixed;
     inset: 0;
@@ -229,13 +231,13 @@
     max-height: 90vh;
     overflow-y: auto;
   }
-  .modal h2 { font-size: 15px; margin-bottom: 8px; color: var(--lime); text-transform: lowercase; }
+  .modal h2 { font-size: 16px; margin-bottom: 8px; color: var(--lime); text-transform: lowercase; }
   .editor-grid {
     display: grid;
     grid-template-columns: auto 1fr 1fr;
     gap: 4px;
     align-items: center;
-    font-size: 11px;
+    font-size: 12px;
     margin-bottom: 8px;
   }
   .editor-grid input, .lesson-row input {
@@ -244,7 +246,7 @@
     border: 1px solid var(--border);
     background: #10140c;
     color: var(--text);
-    font-size: 11px;
+    font-size: 12px;
     width: 100%;
   }
   .lesson-row { margin-bottom: 4px; }
@@ -252,7 +254,7 @@
     padding: 8px 12px;
     border-radius: 8px;
     border: none;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 900;
     text-transform: lowercase;
     cursor: pointer;
@@ -268,7 +270,7 @@
     align-items: center;
     padding: 8px 0;
     border-bottom: 1px solid var(--border);
-    font-size: 12px;
+    font-size: 13px;
   }
   .switch {
     position: relative;
@@ -326,7 +328,6 @@
   </table>
 </div>
 
-<!-- Редактор -->
 <div class="modal-overlay" id="editModal">
   <div class="modal">
     <h2>✏️ редактировать</h2>
@@ -341,7 +342,6 @@
   </div>
 </div>
 
-<!-- Настройки -->
 <div class="modal-overlay" id="settingsModal">
   <div class="modal">
     <h2>⚙️ настройки</h2>
@@ -429,7 +429,6 @@ function updateClock() {
   const hh = String(now.getHours()).padStart(2, "0");
   const mm = String(now.getMinutes()).padStart(2, "0");
 
-  // 24-часовой формат, без секунд
   document.getElementById("clock").textContent = `${hh}:${mm}`;
 
   const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
@@ -551,7 +550,7 @@ function openEditor() {
   se.innerHTML = "";
   ["пн","вт","ср","чт","пт"].forEach((dname, dIdx) => {
     const h = document.createElement("div");
-    h.style.cssText = "font-size:10px;color:var(--lime);margin:6px 0 3px;font-weight:900;";
+    h.style.cssText = "font-size:11px;color:var(--lime);margin:6px 0 3px;font-weight:900;";
     h.textContent = dname;
     se.appendChild(h);
     lessons.forEach((_, i) => {
